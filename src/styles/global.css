@@ -150,6 +150,26 @@ p {
   font-size: 1.65rem;
 }
 
+.about-intro {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr);
+  gap: 0.35rem 1.75rem;
+  align-items: start;
+  margin-bottom: 1rem;
+}
+
+.about-portrait {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--ink);
+  filter: grayscale(1) contrast(1.08);
+}
+
+.about-intro > div > :last-child {
+  margin-bottom: 0;
+}
+
 .post-list {
   margin: 0;
   padding: 0;
@@ -353,5 +373,14 @@ pre {
 
   .intro {
     font-size: 1.0625rem;
+  }
+
+  .about-intro {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .about-portrait {
+    width: 7.5rem;
   }
 }

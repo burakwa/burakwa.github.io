@@ -1,5 +1,9 @@
 ---
+import { getImage } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import profilos from "../../assets/profilos.jpg";
+
+const portrait = await getImage({ src: profilos, width: 512, format: "webp" });
 ---
 
 <BaseLayout
@@ -8,16 +12,30 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 >
   <h1 class="page-title">Hakkında</h1>
 
-  <p>
-    Merhaba, ben Burak Kılınç. Yazılım, web ve tasarım üzerine çalışıyor;
-    öğrendiklerimi burada kısa notlar hâlinde paylaşıyorum.
-  </p>
+  <div class="about-intro">
+    <img
+      class="about-portrait"
+      src={portrait.src}
+      alt="Burak Kılınç'in piksel çizim portresi"
+      width={portrait.attributes.width}
+      height={portrait.attributes.height}
+      loading="eager"
+      decoding="async"
+    />
 
-  <p>
-    Bu site mümkün olduğunca sade tutuldu. Amaç, yazının önüne geçmeyen bir
-    düzen: bol boşluk, net başlıklar ve yalnızca gerektiğinde çizgiler.
-    Tarayıcıda çalışan JavaScript, reklam veya takip kodu yok.
-  </p>
+    <div>
+      <p>
+        Merhaba, ben Burak Kılınç. Yazılım, web ve tasarım üzerine çalışıyor;
+        öğrendiklerimi burada kısa notlar hâlinde paylaşıyorum.
+      </p>
+
+      <p>
+        Bu site mümkün olduğunca sade tutuldu. Amaç, yazının önüne geçmeyen bir
+        düzen: bol boşluk, net başlıklar ve yalnızca gerektiğinde çizgiler.
+        Tarayıcıda çalışan JavaScript, reklam veya takip kodu yok.
+      </p>
+    </div>
+  </div>
 
   <p>
     Bana <a href="https://github.com/burakwa" rel="me">GitHub</a> üzerinden

@@ -1,6 +1,7 @@
 ---
 import { getImage } from "astro:assets";
 import logo from "../../assets/logo.png";
+import profilos from "../../assets/profilos.jpg";
 import "../styles/global.css";
 
 interface Props {
@@ -23,7 +24,7 @@ const siteName = "Burak Kılınç";
 const siteURL = Astro.site ?? new URL("https://burakwa.github.io");
 const canonicalURL = new URL(Astro.url.pathname, siteURL);
 const rssURL = new URL("/rss.xml", siteURL);
-const favicon = await getImage({ src: logo, width: 192, format: "png" });
+const favicon = await getImage({ src: profilos, width: 192, format: "png" });
 const headerLogo = await getImage({ src: logo, width: 288, format: "png" });
 const ogImage = await getImage({ src: logo, width: 1200, format: "png" });
 const ogImageURL = new URL(ogImage.src, siteURL);
