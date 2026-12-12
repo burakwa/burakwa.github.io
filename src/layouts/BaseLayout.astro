@@ -1,0 +1,99 @@
+---
+import { getImage } from "astro:assets";
+import logo from "../../assets/logo.png";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+  ogType?: "website" | "article";
+  publishedTime?: string;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  ogType = "website",
+  publishedTime,
+  noindex = false,
+} = Astro.props;
+
+const siteName = "Burak Kılınç";
+const siteURL = Astro.site ?? new URL("https://burakwa.github.io");
+const canonicalURL = new URL(Astro.url.pathname, siteURL);
+const rssURL = new URL("/rss.xml", siteURL);
+const headerLogo = await getImage({ src: logo, width: 192, format: "png" });
+const ogImage = await getImage({ src: logo, width: 1200, format: "png" });
+const ogImageURL = new URL(ogImage.src, siteURL);
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={siteName} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonicalURL.href} />
+    <link rel="icon" type="image/png" href={headerLogo.src} />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={`${siteName} — RSS`}
+      href={rssURL.href}
+    />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL.href} />
+    <meta property="og:image" content={ogImageURL.href} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content={String(ogImage.attributes.width)} />
+    <meta property="og:image:height" content={String(ogImage.attributes.height)} />
+    <meta property="og:image:alt" content={`${siteName} logosu`} />
+    {
+      publishedTime && (
+        <meta property="article:published_time" content={publishedTime} />
+      )
+    }
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/" aria-label={`${siteName} — ana sayfa`}>
+          <img
+            class="logo"
+            src={headerLogo.src}
+            alt=""
+            {...headerLogo.attributes}
+            loading="eager"
+          />
+          <span class="site-name">{siteName}</span>
+        </a>
+        <nav class="site-nav" aria-label="Ana menü">
+          <ul>
+            <li><a href="/#yazilar">Yazılar</a></li>
+            <li><a href="/hakkinda/">Hakkında</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap site-main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <p>© {year} {siteName}</p>
+        <p><a href="/rss.xml">RSS</a></p>
+      </div>
+    </footer>
+  </body>
+</html>

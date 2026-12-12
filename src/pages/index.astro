@@ -1,0 +1,37 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { formatDate, getPublishedPosts } from "../utils/posts";
+
+const posts = await getPublishedPosts();
+---
+
+<BaseLayout
+  title="Burak Kılınç"
+  description="Burak Kılınç'in yazılım, tasarım ve öğrendikleri üzerine notları."
+>
+  <p class="intro">
+    Merhaba, ben Burak Kılınç. Yazılım, tasarım ve öğrendiklerim üzerine ara
+    sıra burada yazıyorum.
+  </p>
+
+  <section id="yazilar" aria-labelledby="yazilar-baslik">
+    <h1 class="page-title" id="yazilar-baslik">Yazılar</h1>
+
+    {
+      posts.length > 0 ? (
+        <ul class="post-list">
+          {posts.map((post) => (
+            <li>
+              <time datetime={post.data.pubDate.toISOString()}>
+                {formatDate(post.data.pubDate)}
+              </time>
+              <a href={`/yazilar/${post.id}/`}>{post.data.title}</a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p>Henüz yayımlanmış bir yazı yok.</p>
+      )
+    }
+  </section>
+</BaseLayout>
