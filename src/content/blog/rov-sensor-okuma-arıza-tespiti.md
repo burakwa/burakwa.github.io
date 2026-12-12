@@ -226,7 +226,3 @@ MAVLink mevcut kodda henüz kullanılmamaktadır. Sistemin ilerleyen aşamaları
 * Telemetri verilerinin düzenli ve yapılandırılmış biçimde iletilmesini sağlar.
 * QGroundControl gibi yer kontrol yazılımlarıyla entegrasyona olanak tanır.
 * Örneğin MPU6050'den alınan roll ve pitch değerleri MAVLink'in `ATTITUDE` mesajıyla yer kontrol istasyonuna aktarılabilir.
-
-Bu projeinin kaynak kodlarına githuba yükledim test etmek için bu bağlantı adresinden ulaşabilirsinz.
-
-https://github.com/burakwa/rov_devre
